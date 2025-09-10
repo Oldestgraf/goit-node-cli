@@ -22,7 +22,7 @@ async function invokeAction({ action, id, name, email, phone }) {
     switch (action) {
     case "list":
       const allContacts = await listContacts();
-      console.log(allContacts);
+      console.table(allContacts);
       break;
 
     case "get":
@@ -32,7 +32,7 @@ async function invokeAction({ action, id, name, email, phone }) {
 
     case "add":
       // ... name email phone
-      const newContact = await addContact({name, email, phone});
+      const newContact = await addContact(name, email, phone);
       console.log(newContact);
       break;
 
@@ -46,6 +46,7 @@ async function invokeAction({ action, id, name, email, phone }) {
     }
 
   } catch (err) {
+    console.error("Error:", err.message);
     process.exitCode = 1;
   }
   
