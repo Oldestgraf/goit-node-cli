@@ -16,7 +16,6 @@ program
 program.parse();
 const options = program.opts();
 
-// TODO: рефакторити
 async function invokeAction({ action, id, name, email, phone }) {
   try {
     switch (action) {
@@ -31,7 +30,6 @@ async function invokeAction({ action, id, name, email, phone }) {
       break;
 
     case "add":
-      // ... name email phone
       const newContact = await addContact(name, email, phone);
       console.log(newContact);
       break;
